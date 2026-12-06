@@ -21,6 +21,29 @@
 
 .proc gethostbyname
     ;;@brief Get host information by name.
+    ;;@inputA Low byte of port
+    ;;@inputX High byte of port
+
+    ;;@modifyMEM_RES Modify
+
+    ;;@modifyA XX
+    ;;@modifyX XX
+    ;;@modifyY XX
+
+    ;;@returnsA XX
+    ;;@returnsX XX
+    ;;@returnsY XX
+    ;;@note bla
+    ;;@failure bla
+    ;;@bug bla
+    ;;@```asm
+    ;;@` lda bms_ptr
+    ;;@` ldx bms_ptr + 1
+    ;;@` jsr bms_free
+    ;;@` rts
+    ;;@```
+    ;;@explain bla
+
     ; Input :
     ; - A and Y  : ptr of the name to resolve
     ; debug_gethostbyname = 1
@@ -29,22 +52,23 @@
 
     ; If A is equal to 0, then errno is sent into X
 
-    libzp                           := $F0
-    gethostbyname_length            := libzp   ; 2 bytes
-    gethostbyname_tmp1              := libzp+2 ; 1 bytes
-    gethostbyname_tmp2              := libzp+3 ; 1 bytes
+    libzp                           := RES
+    gethostbyname_length            := HRS2   ; 2 bytes
+    gethostbyname_tmp1              := TR0    ; 1 bytes
+    gethostbyname_tmp2              := TR1 ; 1 bytes
+    gethostbyname_req_to_send       := RESB  ; 2 bytes
 
     main_buffer_ptr                 := HRS1
     gethostby_name_packet_to_resolv := HRS3
 
     sta     RES
-    sty     RES + 1
+    stx     RES + 1
 
     lda     #<query2
-    sta     RESB
+    sta     gethostbyname_req_to_send
 
     lda     #>query2
-    sta     RESB+1
+    sta     gethostbyname_req_to_send + 1
 
     lda     #18
     sta     libzp    ; Save store packet
@@ -55,13 +79,14 @@
     lda     #$00
     sta     DECFIN
 
+
+; At this step we read IP (str)
 @restart_parse:
     ldy     #$00
 
 @parse_host:
-    lda     (RES),y
-    beq     @out_first
-
+    lda     (RES),y ; Get char
+    beq     @out_first ; If it's 0, then we are done
     cmp     #'.'
     beq     @inc_res
     iny

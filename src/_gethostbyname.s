@@ -8,10 +8,8 @@
 
 .proc _gethostbyname
     ;;@brief Get host information by name.
+    ;;@proto struct hostent *gethostbyname(const char *name);
     ;;@param name The host name (hostname or address string).
-    stx     tmp0
-    ldy     tmp0
-    jsr     gethostbyname
 
-    rts
+    jmp     gethostbyname
 .endproc

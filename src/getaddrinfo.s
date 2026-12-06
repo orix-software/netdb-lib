@@ -48,13 +48,13 @@
     sta     RESB
 
     lda     #>query2
-    sta     RESB+1
+    sta     RESB + 1
 
     lda     #18
     sta     libzp    ; Save store packet
 
     lda     #$00
-    sta     libzp+1
+    sta     libzp + 1
 
     lda     #$00
     sta     DECFIN

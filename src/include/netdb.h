@@ -1,4 +1,4 @@
-struct hostent  *gethostbyname(const char *name);
+struct hostent *gethostbyname(const char *name);
 
 #define INET6_ADDRSTRLEN 46
 

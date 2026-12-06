@@ -13,6 +13,8 @@ int main(int argc, char *argv[]) {
         fprintf(stderr, "Usage: %s hostname\n", argv[0]);
         return 1;
     }
+    gethostbyname("www.tf1.fr");
+    return 1;
     // // Remplir la structure hints pour spécifier les critères de recherche
     memset(&hints, 0, sizeof hints);
     // hints.ai_family = AF_UNSPEC; // AF_INET ou AF_INET6 pour forcer IPv4 ou IPv6
