@@ -180,7 +180,8 @@
 @continue:
     ; A contains the id of the socket
     ; Connect socket
-    socket_connect 200, 53, dns1
+    ;CONNECT socket, dns1, 53
+ ;   socket_connect 200, 53, dns1
     cmp     #$00
     beq     @opened
     cmp     #EISCONN
