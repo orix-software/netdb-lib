@@ -12,11 +12,25 @@ on:
   workflow_dispatch:
 
 jobs:
-  # This workflow contains a single job called "build"
-  setup-sdk:
+  build:
+    # The type of runner that the job will run on
     runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.job_vars.outputs.VERSION }}
+      repo_name: ${{ steps.job_vars.outputs.REPO_NAME }}
+      bpm_found: ${{ steps.bpm_upload.outputs.BPM_FOUND }}
 
     steps:
+      - uses: actions/checkout@v3
+
+      - name: Set job variables
+        id: job_vars
+        run: |
+          echo "VERSION=$(cat VERSION)" >> $GITHUB_OUTPUT
+          echo "REPO_NAME=${GITHUB_REPOSITORY##*/}" >> $GITHUB_OUTPUT
+
+      # The sdk is restored (or built on a cache miss) in this job: a cache saved by
+      # another job of the same run is not always found, then cc65 was missing here
       - name: Cache sdk
         id: cache-sdk
         uses: actions/cache@v3
@@ -97,36 +111,6 @@ jobs:
           cc65 -V
           ls -lR orix-sdk
           ls -l cc65/bin
-
-  build:
-    # The type of runner that the job will run on
-    needs: setup-sdk
-    runs-on: ubuntu-24.04
-    outputs:
-      version: ${{ steps.job_vars.outputs.VERSION }}
-      repo_name: ${{ steps.job_vars.outputs.REPO_NAME }}
-      bpm_found: ${{ steps.bpm_upload.outputs.BPM_FOUND }}
-
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Set job variables
-        id: job_vars
-        run: |
-          echo "VERSION=$(cat VERSION)" >> $GITHUB_OUTPUT
-          echo "REPO_NAME=${GITHUB_REPOSITORY##*/}" >> $GITHUB_OUTPUT
-
-      - name: Install sdk
-        uses: actions/cache@v3
-        with:
-          path: |
-             cc65/**/*
-             orix-sdk/**/*
-             md2hlp/**/*
-             orix-software/**/*
-             bpm/**/*
-             oricutron/**/*
-          key: ${{ secrets.CACHE_ID }}-orix-sdk
 
       - name: Prepare environment for project
         run: |
