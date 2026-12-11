@@ -115,7 +115,7 @@ jobs:
       - name: Prepare environment for project
         run: |
           mkdir ~/bin
-          cd bpm && pip install -r requirements.txt && cd ..
+          pip install -r bpm/requirements.txt
           # Doc generation (bpm build runs "mike deploy" when mike_management = True)
           # pymdown-extensions >= 12.1 breaks mkdocs-markmap (extend_super_fences "reset" argument)
           pip install mike mkdocs-material mkdocs-material-extensions mkdocs-git-revision-date-plugin mkdocs-markmap mkdocs-video "pymdown-extensions<12.1"
