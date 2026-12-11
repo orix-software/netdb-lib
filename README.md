@@ -43,8 +43,8 @@ Ensure you have the following dependencies installed:
 
 ```bash
 # Clone the repository with submodules
-git clone --recursive https://github.com/orix-software/netdb-lib.git
-cd netdb-lib
+git clone --recursive https://github.com/orix-software/netdblib.git
+cd netdblib
 
 # Or initialize submodules after cloning
 git submodule update --init --recursive
@@ -256,8 +256,8 @@ See the [LICENSE](LICENSE) file for details.
 
 ## Resources
 
-- **Homepage**: [https://orix-software.github.io/netdb-lib](https://orix-software.github.io/netdb-lib)
-- **Repository**: [https://github.com/orix-software/netdb-lib](https://github.com/orix-software/netdb-lib)
+- **Homepage**: [https://orix-software.github.io/netdblib](https://orix-software.github.io/netdblib)
+- **Repository**: [https://github.com/orix-software/netdblib](https://github.com/orix-software/netdblib)
 - **Documentation**: [https://orix-software.github.io/inetlib/](https://orix-software.github.io/inetlib/)
 - **Orix Operating System**: [https://github.com/orix-software](https://github.com/orix-software)
 - **CC65 Compiler**: [https://cc65.github.io/](https://cc65.github.io/)
