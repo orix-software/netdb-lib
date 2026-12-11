@@ -2,3 +2,4 @@ libs/
 bpmtmp/
 build/
 target/
+orixlibs/*
