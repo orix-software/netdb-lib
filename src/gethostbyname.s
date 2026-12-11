@@ -1,6 +1,7 @@
 .include "telestrat.inc"
 .include "SDK_memory.mac"
 
+; ch395.inc is only needed by socket.inc (SOCK_* = CH395_PROTO_TYPE_* constants)
 .include "ch395.inc"
 .include "socket.inc"
 .include "socket.mac"
