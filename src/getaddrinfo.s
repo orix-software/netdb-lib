@@ -48,13 +48,13 @@
     sta     RESB
 
     lda     #>query2
-    sta     RESB+1
+    sta     RESB + 1
 
     lda     #18
     sta     libzp    ; Save store packet
 
     lda     #$00
-    sta     libzp+1
+    sta     libzp + 1
 
     lda     #$00
     sta     DECFIN
@@ -180,7 +180,8 @@
 @continue:
     ; A contains the id of the socket
     ; Connect socket
-    socket_connect 200, 53, dns1
+    ;CONNECT socket, dns1, 53
+ ;   socket_connect 200, 53, dns1
     cmp     #$00
     beq     @opened
     cmp     #EISCONN

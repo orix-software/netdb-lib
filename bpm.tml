@@ -1,13 +1,13 @@
 [package]
 name = "netdb"
-version = "2026.4"
+version = "2027.1"
 authors = [ "nobody@nobody.fr",]
 license = "MIT OR Apache-2.0"
 edition = "2018"
 cpu = "6502"
 readme = ""
 repository = "https://github.com/orix-software/netdb-lib"
-documentation = "https://orix-software.github.io/netdb-lib/2026.4/"
+documentation = "https://orix-software.github.io/netdb-lib/2027.1/"
 description = "Network database operations"
 homepage = "https://orix-software.github.io/netdb-lib"
 buildfolder = "build"
@@ -33,7 +33,7 @@ web_doc_command = "mkdocs build"
 docsfolder = "mkdocs/docs/"
 
 [dependencies]
-socketlib = "2025.4"
+socketlib = "2027.1"
 ch395lib = "2024.4"
 
 [srcfolders]

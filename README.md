@@ -1,7 +1,7 @@
 # netdb-lib
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE)
-[![Version: 2026.4](https://img.shields.io/badge/version-2026.4-brightgreen.svg)](VERSION)
+[![Version: 2027.1](https://img.shields.io/badge/version-2027.1-brightgreen.svg)](VERSION)
 
 **Network Database Library for Orix**
 
@@ -241,7 +241,8 @@ make
 
 ## Version History
 
-- **2026.4** (Current) - Updated for Orix 2024.4 compatibility
+- **2027.1** (Current) - gethostbyname uses the kernel sockets (socket.mac) and decodes DNS name compression
+- **2026.4** - Updated for Orix 2024.4 compatibility
 - **2024.4** - Initial stable release
 - See [VERSION](VERSION) file for current version
 

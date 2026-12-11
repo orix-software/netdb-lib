@@ -1,4 +1,24 @@
-struct hostent  *gethostbyname(const char *name);
+struct hostent *gethostbyname(const char *name);
+
+/* Error of the last gethostbyname call (when it returns NULL) */
+extern unsigned char h_errno;
+
+/* DNS server forced by the program (4 bytes, network order).
+   0.0.0.0 (default) : gethostbyname uses the DNS given by the DHCP (read in the kernel),
+   or 8.8.8.8 if the kernel gives no DNS */
+extern unsigned char netdb_dns_server[4];
+
+/* DNS server used by the last gethostbyname call (4 bytes, network order) */
+extern unsigned char netdb_dns_used[4];
+
+#define HOST_NOT_FOUND 1 /* NXDOMAIN : the name does not exist */
+#define TRY_AGAIN      2 /* SERVFAIL : temporary failure on the DNS server */
+#define NO_RECOVERY    3 /* Bad name, malformed answer, refused query */
+#define NO_DATA        4 /* The name exists but has no IPv4 (A) record */
+#define NETDB_NO_MEMORY 5 /* malloc failed */
+/* Other values : socket errors (ENETDOWN 50, EHOSTUNREACH 65, ETIMEDOUT 60) */
+
+#define h_addr h_addr_list[0]
 
 #define INET6_ADDRSTRLEN 46
 

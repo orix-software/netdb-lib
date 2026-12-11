@@ -1,52 +1,52 @@
 #include <stdio.h>
 #include <stdlib.h>
-//#include <arpa/inet.h>
+#include <arpa/inet.h>
+#include "inetextend.h"
 #include "../../../src/include/netdb.h"
 
-int main(int argc, char *argv[]) {
+/* Usage : nslookup [hostname [dns_server]]
+   Without dns_server, gethostbyname uses the DNS given by the DHCP (kernel) */
 
+static void lookup(const char *hostname) {
+    struct hostent *host;
+    unsigned char *ip;
 
-    struct addrinfo hints, *res, *p;
-    int status;
-    char ipstr[INET6_ADDRSTRLEN];
-    if (argc != 2) {
-        fprintf(stderr, "Usage: %s hostname\n", argv[0]);
-        return 1;
+    printf("Resolving %s\n", hostname);
+
+    host = gethostbyname(hostname);
+
+    printf("DNS    : %d.%d.%d.%d\n", netdb_dns_used[0], netdb_dns_used[1], netdb_dns_used[2], netdb_dns_used[3]);
+
+    if (host == NULL) {
+        printf("gethostbyname error : %d\n", h_errno);
+        return;
     }
-    // // Remplir la structure hints pour spécifier les critères de recherche
-    memset(&hints, 0, sizeof hints);
-    // hints.ai_family = AF_UNSPEC; // AF_INET ou AF_INET6 pour forcer IPv4 ou IPv6
-    // hints.ai_socktype = SOCK_STREAM; // SOCK_STREAM ou SOCK_DGRAM
 
-    // Résolution DNS
-    // if ((status = getaddrinfo(argv[1], NULL, &hints, &res)) != 0) {
-    //     fprintf(stderr, "getaddrinfo: %s\n", gai_strerror(status));
-    //     return 2;
-    // }
+    ip = (unsigned char *)host->h_addr_list[0];
+    printf("Name   : %s\n", host->h_name);
+    printf("IPv4   : %d.%d.%d.%d\n", ip[0], ip[1], ip[2], ip[3]);
+}
 
-    // printf("Résultats de la résolution DNS pour %s :\n\n", argv[1]);
+int main(int argc, char *argv[]) {
+    /* Useless instruction : workaround for kernel bug when relocbin truncates the reloc table */
+    __asm__("nop");
 
-    // for (p = res; p != NULL; p = p->ai_next) {
-    //     void *addr;
-    //     char *ipver;
+    if (argc == 3) {
+        if (inet_aton(argv[2], (unsigned long *)netdb_dns_server) == 0) {
+            printf("Invalid DNS server ip\n");
+            return 1;
+        }
+    }
 
-    //     // Obtenir le pointeur vers l'adresse IPv4 ou IPv6
-    //     if (p->ai_family == AF_INET) { // IPv4
-    //         struct sockaddr_in *ipv4 = (struct sockaddr_in *)p->ai_addr;
-    //         addr = &(ipv4->sin_addr);
-    //         ipver = "IPv4";
-    //     } else { // IPv6
-    //         struct sockaddr_in6 *ipv6 = (struct sockaddr_in6 *)p->ai_addr;
-    //         addr = &(ipv6->sin6_addr);
-    //         ipver = "IPv6";
-    //     }
+    if (argc >= 2) {
+        lookup(argv[1]);
+        return 0;
+    }
 
-    //     // Convertir l'adresse IP en une chaîne lisible
-    //     inet_ntop(p->ai_family, addr, ipstr, sizeof ipstr);
-    //     printf(" %s: %s\n", ipver, ipstr);
-    // }
-
-    // freeaddrinfo(res); // Libérer la mémoire allouée pour les résultats de la résolution DNS
-
-    // return 0;
+    /* CNAME chain : the answer uses DNS compression */
+    lookup("www.tf1.fr");
+    lookup("www.oric.org");
+    /* NXDOMAIN */
+    lookup("nothing.invalid");
+    return 0;
 }

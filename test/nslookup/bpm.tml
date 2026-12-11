@@ -1,7 +1,7 @@
 [package]
 name = "nslookup"
 version = "2024.4"
-authors = [ "nobody@nobody.fr" ]
+authors = [ "nobody@nobody.fr",]
 license = "MIT OR Apache-2.0"
 edition = "2018"
 cpu = "6502"
@@ -20,6 +20,19 @@ asm_bin_tpl_version = "alpha"
 asm_rom_tpl_version = "alpha"
 orixsdk_version = "2023.3.0"
 default_github_action_version = "2024.4"
-orix_minimal_kernel_version = "2024.1"
+orix_minimal_kernel_version = "2027.1"
+orix_run_pre_script = "scripts/network.sub"
+mike_management = "False"
+enable_publish = "True"
+enable_build = "True"
+lib = "True"
+rom_compatible = "False"
+web_doc_command = "mkdocs build"
+docsfolder = "mkdocs/docs/"
+default_generatedoc_version = "2026.4.8"
 
 [dependencies]
+netdb = "2027.1"
+inetlib = "2025.1"
+
+[srcfolders]
