@@ -140,6 +140,8 @@ jobs:
             echo "Bpm version :"
             bpm --force-update --replace-for-new-project
             echo Using bpm ...
+            # orixlibs/ is not in git: download the dependencies of bpm.tml
+            bpm install
             bpm --force-update build
             bpm build
           else
